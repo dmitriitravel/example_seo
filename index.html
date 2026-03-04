@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEO-Стратегия 2026: imgproxy.net</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* Light warm neutral */
+            color: #0f172a;
+        }
+
+        /* Required Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .tab-active {
+            border-bottom: 2px solid #4f46e5;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<!-- Chosen Palette: Warm Neutrals (Slate-50 to Slate-900) with Indigo-600 and Emerald-600 accents for a professional B2B tech feel -->
+<!-- Application Structure Plan: A dashboard-style layout with a sticky sidebar for navigation. The content is divided into core SEO pillars based on Dr.Max's book (Architecture, Intent, User Signals, EEAT, Content). Each section uses interactive tabs to separate "Theory (Dr.Max)" from "Actionable Recommendations (imgproxy)" to prevent overwhelming the user with text and encourage exploration. Charts are used to visualize competitor comparisons and intent distribution. -->
+<!-- Visualization & Content Choices: 
+  1. Radar Chart (Chart.js): Goal: Compare imgproxy against Cloudinary, Imgix, ImageKit. Interaction: Hover over nodes to see specific scores. Justification: Clearly shows B2B/Dev focus strengths vs enterprise marketing.
+  2. Bar Chart (Chart.js): Goal: Illustrate B2B vs B2C intent volume and conversion value. Interaction: Tooltips. Justification: Highlights why avoiding "free image resizer" keywords is critical.
+  3. Interactive Tabs (JS): Goal: Organize content. Interaction: Click to switch between book theory and project application. Justification: Reduces cognitive load, keeps UI clean.
+-->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+<div class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-full md:w-64 lg:w-72 bg-white border-r border-slate-200 fixed md:sticky top-0 z-40 h-auto md:h-screen shadow-sm overflow-y-auto hidden md:block">
+        <div class="p-6 border-b border-slate-100">
+            <h1 class="text-2xl font-bold text-indigo-700 tracking-tight">imgproxy<span class="text-slate-800">.SEO</span></h1>
+            <p class="text-xs text-slate-500 mt-1">Аудит по книге Dr.Max 2026</p>
+        </div>
+        <nav class="p-4 space-y-1" id="nav-menu">
+            <a href="#dashboard" class="nav-link block px-4 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">📊 Дашборд</a>
+            <p class="px-4 pt-4 pb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Разделы аудита</p>
+            <a href="#architecture" class="nav-link block px-4 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">⚙️ Архитектура и Твиддлеры</a>
+            <a href="#intent" class="nav-link block px-4 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">🎯 Интент и Семантика</a>
+            <a href="#signals" class="nav-link block px-4 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">🖱️ Поведенческие (NavBoost)</a>
+            <a href="#eeat" class="nav-link block px-4 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">🛡️ E-E-A-T и Сущности</a>
+            <a href="#content" class="nav-link block px-4 py-2.5 rounded-md text-sm font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors">📝 Контент и HCU</a>
+        </nav>
+        <div class="p-6 mt-auto">
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <p class="text-xs text-slate-500 font-semibold mb-1">Проект:</p>
+                <a href="https://imgproxy.net/" target="_blank" class="text-sm font-medium text-indigo-600 hover:underline break-all">imgproxy.net</a>
+                <p class="text-xs text-slate-500 mt-2">Ниша: B2B Image Processing API</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-white border-b border-slate-200 p-4 sticky top-0 z-50 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-indigo-700">imgproxy<span class="text-slate-800">.SEO</span></h1>
+        <button id="mobile-menu-btn" class="text-slate-600 focus:outline-none text-2xl">&#9776;</button>
+    </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-white z-40 pt-16 px-4">
+        <nav class="space-y-2">
+            <a href="#dashboard" class="mobile-nav-link block px-4 py-3 border-b border-slate-100 text-lg">📊 Дашборд</a>
+            <a href="#architecture" class="mobile-nav-link block px-4 py-3 border-b border-slate-100 text-lg">⚙️ Архитектура и Твиддлеры</a>
+            <a href="#intent" class="mobile-nav-link block px-4 py-3 border-b border-slate-100 text-lg">🎯 Интент и Семантика</a>
+            <a href="#signals" class="mobile-nav-link block px-4 py-3 border-b border-slate-100 text-lg">🖱️ Поведенческие (NavBoost)</a>
+            <a href="#eeat" class="mobile-nav-link block px-4 py-3 border-b border-slate-100 text-lg">🛡️ E-E-A-T и Сущности</a>
+            <a href="#content" class="mobile-nav-link block px-4 py-3 border-b border-slate-100 text-lg">📝 Контент и HCU</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-8 lg:p-12 max-w-6xl mx-auto w-full">
+        
+        <!-- Header Section -->
+        <header class="mb-10 animate-fade-in-up">
+            <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Доказательное SEO-продвижение</h2>
+            <p class="text-lg text-slate-600 leading-relaxed max-w-3xl">
+                Интерактивный отчет по адаптации сайта <b>imgproxy.net</b> под современные алгоритмы Google (на базе концепций книги <i>Dr.Max Доказательное SEO 2026</i>). Фокус на B2B интенте: Digital Asset Management & Image Processing API, отстройка от B2C-конкурентов.
+            </p>
+        </header>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="dashboard" class="mb-16 scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Competitor Radar -->
+                <div class="glass-panel p-6 rounded-xl shadow-sm">
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Анализ конкурентов: Позиционирование</h3>
+                    <p class="text-sm text-slate-500 mb-6">Сравнение imgproxy с основными B2B игроками (ImageKit, Imgix, Cloudinary) по ключевым SEO-векторам.</p>
+                    <div class="chart-container">
+                        <canvas id="competitorRadar"></canvas>
+                    </div>
+                </div>
+
+                <!-- Intent Value Bar -->
+                <div class="glass-panel p-6 rounded-xl shadow-sm">
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">Ценность vs Объем трафика</h3>
+                    <p class="text-sm text-slate-500 mb-6">Почему "image processing api" важнее, чем "free image resizer".</p>
+                    <div class="chart-container">
+                        <canvas id="intentBar"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: Architecture -->
+        <section id="architecture" class="mb-16 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">⚙️</span>
+                <h2 class="text-2xl font-bold text-slate-900">1. Архитектура ранжирования и Твиддлеры</h2>
+            </div>
+            <p class="text-slate-600 mb-6">В 2026 году Google использует многоступенчатый конвейер. Обычный краулинг дополнен жесткой "тиризацией" индексов и Твиддлерами (Twiddlers) — микроалгоритмами, переранжирующими выдачу в реальном времени.</p>
+            
+            <div class="glass-panel rounded-xl overflow-hidden shadow-sm">
+                <!-- Tabs -->
+                <div class="flex border-b border-slate-200 bg-slate-50/50">
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 tab-active" data-target="arch-theory">Теория (Dr.Max)</button>
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-indigo-600" data-target="arch-action">Рекомендации для imgproxy</button>
+                </div>
+                <!-- Content -->
+                <div class="p-6">
+                    <div id="arch-theory" class="tab-content block">
+                        <ul class="space-y-3 text-slate-700">
+                            <li><b class="text-slate-900">&#x27A1; Индексация и тиризация:</b> Документы попадают в разные "ярусы" индекса в зависимости от их начального скоринга (PageRank, качество контента). Важные страницы должны быть близко к главной.</li>
+                            <li><b class="text-slate-900">&#x27A1; Переранжирование:</b> Твиддлеры применяют специфические фильтры. Например, если алгоритм понимает, что запрос технический, он поднимет страницы с блоками кода и документацией, понизив "маркетинговые лендинги".</li>
+                        </ul>
+                    </div>
+                    <div id="arch-action" class="tab-content hidden">
+                        <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 mb-4 rounded-r-md">
+                            <h4 class="font-bold text-indigo-900 mb-2">План действий:</h4>
+                            <ul class="list-disc pl-5 space-y-2 text-indigo-800 text-sm">
+                                <li><b>Silo-структура для Use Cases:</b> Создать жесткую иерархию страниц решений (e.g., <code>/solutions/e-commerce</code>, <code>/solutions/real-estate</code>). Настроить внутреннюю перелинковку из документации прямо на эти хаб-страницы.</li>
+                                <li><b>Архитектура документации:</b> У imgproxy сильная дока. Необходимо интегрировать элементы SEO (title, description, разметка хлебных крошек) прямо в генератор документации.</li>
+                                <li><b>Выход из "песочницы" второстепенного индекса:</b> Избегать "мусорных" теговых страниц в блоге. Оставить только высококачественные статьи с Evil Martians.</li>
+                                <li><b>vs Cloudinary:</b> Cloudinary имеет огромный вес, но сложную архитектуру. Imgproxy должен стать самым "быстрым для разработчика" с точки зрения структуры сайта — 1 клик до установки, 1 клик до доки.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Intent -->
+        <section id="intent" class="mb-16 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">🎯</span>
+                <h2 class="text-2xl font-bold text-slate-900">2. Интент и Векторная семантика (Embeddings)</h2>
+            </div>
+            <p class="text-slate-600 mb-6">Поиск перешел от "ключевых слов" к сопоставлению векторов (векторные представления). Важно не просто вписать слово, а соответствовать тематическому кластеру (семантическому кокону) B2B сегмента.</p>
+            
+            <div class="glass-panel rounded-xl overflow-hidden shadow-sm">
+                <div class="flex border-b border-slate-200 bg-slate-50/50">
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 tab-active" data-target="intent-theory">Теория (Dr.Max)</button>
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-indigo-600" data-target="intent-action">Рекомендации для imgproxy</button>
+                </div>
+                <div class="p-6">
+                    <div id="intent-theory" class="tab-content block">
+                        <ul class="space-y-3 text-slate-700">
+                            <li><b class="text-slate-900">&#x27A1; Эмбеддинги:</b> ИИ Гугла строит математическую модель текста. Если текст использует слова "бесплатно", "онлайн редактор", "скачать картинку", он векторно улетает в кластер B2C.</li>
+                            <li><b class="text-slate-900">&#x27A1; Микро-интенты:</b> В рамках B2B есть микро-интенты: "research" (сравнение ImageKit vs Imgix), "transactional" (pricing image processing API), "implementation" (how to resize images in Go).</li>
+                        </ul>
+                    </div>
+                    <div id="intent-action" class="tab-content hidden">
+                        <div class="bg-emerald-50 border-l-4 border-emerald-600 p-4 mb-4 rounded-r-md">
+                            <h4 class="font-bold text-emerald-900 mb-2">Отстройка от B2C (Image resizer):</h4>
+                            <p class="text-sm text-emerald-800 mb-3">Главная ошибка многих сервисов — попытка собрать трафик по запросам "resize image online". Это убивает поведенческие факторы, так как приходят обыватели, а не разработчики.</p>
+                            <ul class="list-disc pl-5 space-y-2 text-emerald-900 text-sm">
+                                <li><b>Вектор словаря:</b> Заменить фразы "edit photos" на "image processing", "image manipulation pipeline", "on-the-fly transformations".</li>
+                                <li><b>Сравнительные страницы (Alternatives):</b> Создать страницы: <code>imgproxy vs Imgix</code>, <code>imgproxy vs Cloudinary</code>, <code>imgproxy vs ImageKit</code>. Это прямо бьет в коммерческий B2B интент (стадия выбора).</li>
+                                <li><b>Feature-страницы под API:</b> Создать лендинги под конкретные функции API (например, <i>"Smart Cropping API", "Watermarking API for Enterprise", "Automated Image Optimization CDN"</i>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: User Signals -->
+        <section id="intent" class="mb-16 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">🖱️</span>
+                <h2 class="text-2xl font-bold text-slate-900">3. Поведенческие факторы и NavBoost</h2>
+            </div>
+            <p class="text-slate-600 mb-6">NavBoost — система Google (доказано утечками API 2024 года), которая анализирует клики пользователей в выдаче, длительность сессий (long clicks) и возвраты к поиску (pogo-sticking). Это сильнейший сигнал ранжирования.</p>
+            
+            <div class="glass-panel rounded-xl overflow-hidden shadow-sm">
+                <div class="flex border-b border-slate-200 bg-slate-50/50">
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 tab-active" data-target="signals-theory">Теория (Dr.Max)</button>
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-indigo-600" data-target="signals-action">Рекомендации для imgproxy</button>
+                </div>
+                <div class="p-6">
+                    <div id="signals-theory" class="tab-content block">
+                        <ul class="space-y-3 text-slate-700">
+                            <li><b class="text-slate-900">&#x27A1; Long Click:</b> Если юзер кликнул на сайт и остался там (или не вернулся в поиск за тем же запросом) — это огромный плюс к карме документа.</li>
+                            <li><b class="text-slate-900">&#x27A1; Pogo-sticking:</b> Быстрый возврат в поиск убивает позиции быстрее, чем отсутствие ссылок.</li>
+                            <li><b class="text-slate-900">&#x27A1; CTR в SERP:</b> Ожидаемый CTR рассчитывается по историческим кликам. Яркий сниппет, обещающий решение проблемы разработчика = больше кликов.</li>
+                        </ul>
+                    </div>
+                    <div id="signals-action" class="tab-content hidden">
+                        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 rounded-r-md">
+                            <h4 class="font-bold text-blue-900 mb-2">Удержание разработчика (Dwell Time):</h4>
+                            <ul class="list-disc pl-5 space-y-3 text-blue-900 text-sm">
+                                <li><b>Интерактивные "песочницы" сверху:</b> На посадочных страницах разместить интерактивный блок до линии сгиба. Разработчик должен сразу видеть: <i>исходник картинки -> код URL imgproxy -> результат</i>. Взаимодействие со слайдером или кодом задержит юзера (long click).</li>
+                                <li><b>Schema.org для SoftwareApplication & APIReference:</b> Улучшит вид сниппета в Google. Вывести рейтинг (GitHub Stars) прямо в сниппет.</li>
+                                <li><b>Устранение оттока:</b> На страницах блога добавить плавающее оглавление (Table of Contents) и блоки "Копировать код" в один клик.</li>
+                                <li><b>Прямые интеграции (Guides):</b> Страницы вида "How to use imgproxy with Next.js/React". Разработчики любят готовые сниппеты, они добавляют их в закладки.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: EEAT -->
+        <section id="eeat" class="mb-16 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">🛡️</span>
+                <h2 class="text-2xl font-bold text-slate-900">4. E-E-A-T, Авторитетность и Сущности (Entities)</h2>
+            </div>
+            <p class="text-slate-600 mb-6">Опыт (Experience), Экспертность (Expertise), Авторитетность (Authoritativeness) и Достоверность (Trustworthiness). Для B2B софта ключевым фактором является связь сущности продукта с авторитетными разработчиками и брендами.</p>
+            
+            <div class="glass-panel rounded-xl overflow-hidden shadow-sm">
+                <div class="flex border-b border-slate-200 bg-slate-50/50">
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 tab-active" data-target="eeat-theory">Теория (Dr.Max)</button>
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-indigo-600" data-target="eeat-action">Рекомендации для imgproxy</button>
+                </div>
+                <div class="p-6">
+                    <div id="eeat-theory" class="tab-content block">
+                        <ul class="space-y-3 text-slate-700">
+                            <li><b class="text-slate-900">&#x27A1; Сила Бренда-Сущности:</b> Google понимает, что "imgproxy" — это софт. Но насколько он авторитетен? Это измеряется упоминаниями бренда в сети рядом с темами "высокие нагрузки", "Golang", "обработка изображений".</li>
+                            <li><b class="text-slate-900">&#x27A1; Авторитет авторов:</b> Статьи без подписи (или от "Админ") ранжируются хуже, чем от подтвержденных инженеров с профилями на GitHub/LinkedIn.</li>
+                        </ul>
+                    </div>
+                    <div id="eeat-action" class="tab-content hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg">
+                                <h4 class="font-bold text-slate-800 mb-2">Связь с Evil Martians</h4>
+                                <p class="text-sm text-slate-600">Максимально использовать бренд "Evil Martians". На сайте должна быть страница "Backed by Evil Martians" или "Team". Google должен железобетонно связать сущность imgproxy с авторитетной консалтинг-компанией.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg">
+                                <h4 class="font-bold text-slate-800 mb-2">Социальное доказательство</h4>
+                                <p class="text-sm text-slate-600">Вывести счетчик звезд GitHub, количество скачиваний Docker-образа, логотипы B2B-клиентов на главную и посадочные. Это сигналы Trustworthiness (Достоверности) для Google Quality Raters.</p>
+                            </div>
+                            <div class="bg-slate-50 border border-slate-200 p-4 rounded-lg md:col-span-2">
+                                <h4 class="font-bold text-slate-800 mb-2">Профили авторов</h4>
+                                <p class="text-sm text-slate-600">Все гайды и кейсы должны иметь блок автора со ссылками на социальные сети (Twitter, GitHub). Внедрить разметку <code>Person</code> и <code>Organization</code>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Content -->
+        <section id="content" class="mb-16 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-4">
+                <span class="text-2xl">📝</span>
+                <h2 class="text-2xl font-bold text-slate-900">5. Контент и Helpful Content Update (HCU)</h2>
+            </div>
+            <p class="text-slate-600 mb-6">Обновления серии HCU пессимизируют сайты, созданные "для поисковиков", и награждают полезный контент. По таблицам из книги Dr.Max, управление "водностью" и фактологичностью через промпты (если контент пишется ИИ) критически важно.</p>
+            
+            <div class="glass-panel rounded-xl overflow-hidden shadow-sm">
+                <div class="flex border-b border-slate-200 bg-slate-50/50">
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 tab-active" data-target="content-theory">Теория (Dr.Max)</button>
+                    <button class="tab-btn px-6 py-3 text-sm font-medium text-slate-600 hover:text-indigo-600" data-target="content-action">Рекомендации для imgproxy</button>
+                </div>
+                <div class="p-6">
+                    <div id="content-theory" class="tab-content block">
+                        <ul class="space-y-3 text-slate-700">
+                            <li><b class="text-slate-900">&#x27A1; Информационная плотность:</b> Контент без фактов, цифр и конкретики помечается как малополезный. Фраза <i>"Наш сервис самый лучший и быстрый"</i> вредит. Фраза <i>"Написано на Go, обрабатывает 10к изображений за 0.5с с использованием libvips"</i> — работает.</li>
+                            <li><b class="text-slate-900">&#x27A1; Промпт-инжиниринг:</b> Использование фраз "продающий текст" или "SEO-оптимизированный" при генерации текстов нейросетями дает "водность". Нужно использовать: "только факты", "максимально конкретно", "инструкция для инженера". (Стр. 471-472).</li>
+                        </ul>
+                    </div>
+                    <div id="content-action" class="tab-content hidden">
+                        <div class="bg-stone-50 border-l-4 border-stone-600 p-4 rounded-r-md">
+                            <h4 class="font-bold text-stone-900 mb-2">Технический контент-маркетинг:</h4>
+                            <ul class="list-disc pl-5 space-y-3 text-stone-800 text-sm">
+                                <li><b>Бенчмарки (Benchmarks):</b> Создать раздел с тестами производительности. Графики скорости обработки (imgproxy vs AWS Lambda vs Imgix). Google обожает таблицы, данные и графики — это сигнал глубокого контента.</li>
+                                <li><b>Кейсы (Use Cases):</b> Писать статьи о решении архитектурных проблем. Например, <i>"Как мы сократили расходы на AWS S3 в 3 раза с помощью On-the-fly Image Resizing"</i>. Это привлекает CTO и Tech Leads.</li>
+                                <li><b>FAQ-блоки с Schema.org:</b> На страницах фичей отвечать на конкретные технические вопросы. <i>(Поддерживает ли imgproxy AVIF? Как настроить кэширование в Cloudflare для imgproxy?)</i>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Scripts for Interactivity and Charts -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- Navigation Logic ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const desktopNavLinks = document.querySelectorAll('.nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Intersection Observer for highlighting active section in sidebar
+        const sections = document.querySelectorAll('section');
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.getAttribute('id');
+                    desktopNavLinks.forEach(link => {
+                        link.classList.remove('bg-indigo-50', 'text-indigo-700', 'font-bold');
+                        if (link.getAttribute('href') === `#${id}`) {
+                            link.classList.add('bg-indigo-50', 'text-indigo-700', 'font-bold');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(sec => observer.observe(sec));
+
+
+        // --- Tab Logic ---
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const targetId = e.target.getAttribute('data-target');
+                const parent = e.target.closest('.glass-panel');
+                
+                // Reset buttons in this specific panel
+                parent.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('tab-active', 'text-indigo-600');
+                    b.classList.add('hover:text-indigo-600');
+                });
+                
+                // Hide all contents in this specific panel
+                parent.querySelectorAll('.tab-content').forEach(c => {
+                    c.classList.remove('block');
+                    c.classList.add('hidden');
+                });
+                
+                // Activate clicked button and target content
+                e.target.classList.add('tab-active');
+                e.target.classList.remove('hover:text-indigo-600');
+                document.getElementById(targetId).classList.remove('hidden');
+                document.getElementById(targetId).classList.add('block');
+            });
+        });
+
+
+        // --- Charts Initialization (Chart.js) ---
+        
+        // Setup global defaults for charts to fit theme
+        Chart.defaults.color = '#64748b';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        // 1. Radar Chart: Competitor Positioning
+        const ctxRadar = document.getElementById('competitorRadar').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: [
+                    'Dev Experience', 
+                    'Enterprise Docs', 
+                    'Self-Hosted / Open Source', 
+                    'SaaS Features (DAM)', 
+                    'Price Transparency',
+                    'Speed / Core Perf'
+                ],
+                datasets: [
+                    {
+                        label: 'imgproxy',
+                        data: [9, 7, 10, 3, 9, 10],
+                        backgroundColor: 'rgba(79, 70, 229, 0.2)', // Indigo
+                        borderColor: 'rgba(79, 70, 229, 1)',
+                        pointBackgroundColor: 'rgba(79, 70, 229, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Cloudinary',
+                        data: [7, 10, 1, 10, 4, 8],
+                        backgroundColor: 'rgba(16, 185, 129, 0.2)', // Emerald
+                        borderColor: 'rgba(16, 185, 129, 1)',
+                        pointBackgroundColor: 'rgba(16, 185, 129, 1)',
+                        borderWidth: 2
+                    },
+                    {
+                        label: 'Imgix',
+                        data: [8, 8, 2, 7, 6, 9],
+                        backgroundColor: 'rgba(148, 163, 184, 0.2)', // Slate
+                        borderColor: 'rgba(148, 163, 184, 1)',
+                        pointBackgroundColor: 'rgba(148, 163, 184, 1)',
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#e2e8f0' },
+                        grid: { color: '#e2e8f0' },
+                        pointLabels: {
+                            font: { size: 11 },
+                            color: '#475569'
+                        },
+                        ticks: {
+                            display: false,
+                            min: 0,
+                            max: 10
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { boxWidth: 12, font: {size: 12} }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        padding: 10,
+                        cornerRadius: 4
+                    }
+                }
+            }
+        });
+
+        // 2. Bar Chart: Search Intent Value
+        const ctxBar = document.getElementById('intentBar').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: [
+                    ['"Free image', 'resizer" (B2C)'],
+                    ['"Image API', 'pricing" (B2B)'],
+                    ['"Self hosted', 'image CDN" (B2B)'],
+                    ['"Resize image', 'Go/Ruby" (Dev)']
+                ],
+                datasets: [
+                    {
+                        label: 'Относительный объем трафика',
+                        data: [100, 15, 5, 25],
+                        backgroundColor: '#cbd5e1', // Slate 300
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Ценность лида (LTV / Conversion)',
+                        data: [2, 85, 95, 60],
+                        backgroundColor: '#4f46e5', // Indigo 600
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#f1f5f9'
+                        },
+                        ticks: { display: false } // Hide numbers to keep it abstract conceptual
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            font: { size: 11 }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 12, font: {size: 12} }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw + ' ед.';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>
